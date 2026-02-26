@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Audit Metrics Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Chart.js & Datalabels (from CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+
+  <!-- SheetJS (XLSX) -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+  <!-- Your stylesheet -->
+  <link rel="stylesheet" href="Assets/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Audit Metrics (YTD)</h1>
+    <div class="upload">
+      <input type="file" id="fileInput" accept=".xlsx,.xls" />
+      <small>Upload the latest Excel (monthly)</small>
+    </div>
+  </header>
+
+  <!-- KPI Cards -->
+  <section id="kpis" class="kpi-grid">
+    <div class="kpi"><div class="label">Leakage (YTD)</div><div class="value" id="kpiLeakage">$0</div></div>
+    <div class="kpi"><div class="label">Recovery (YTD)</div><div class="value" id="kpiRecovery">$0</div></div>
+    <div class="kpi"><div class="label">Combined Impact</div><div class="value" id="kpiCombined">$0</div></div>
+    <div class="kpi"><div class="label">Lines Reviewed</div><div class="value" id="kpiLines">0</div></div>
+    <div class="kpi"><div class="label">Corrections Submitted</div><div class="value" id="kpiCorrSub">0</div></div>
+    <div class="kpi"><div class="label">Corrections Approved</div><div class="value" id="kpiCorrApp">0</div></div>
+  </section>
+
+  <!-- Filters -->
+  <section class="filters">
+    <select id="filterAnalyst"><option value="">All Analysts</option></select>
+    <select id="filterReason"><option value="">All Reasons</option></select>
+    <select id="filterCustomer"><option value="">All Customers</option></select>
+    <select id="filterProduct"><option value="">All Product Lines</option></select>
+    <input type="month" id="filterStart" />
+    <input type="month" id="filterEnd" />
+    <button id="applyFilters">Apply</button>
+    <button id="clearFilters">Clear</button>
+  </section>
+
+  <!-- Charts -->
+  <section class="grid">
+    <div class="card"><h3>By Auditor (Leakage + Recovery)</h3><canvas id="byAuditor"></canvas></div>
+    <div class="card"><h3>Leakage vs Recovery</h3><canvas id="leakageVsRecovery"></canvas></div>
+    <div class="card wide">
+      <div class="row">
+        <h3>Top Customers</h3>
+        <div class="toggles">
+          <label><input type="checkbox" id="toggleBIDTSP" checked /> BID/TSP</label>
+          <label><input type="checkbox" id="toggleISP" checked /> ISP</label>
+        </div>
+      </div>
+      <canvas id="topCustomers"></canvas>
+    </div>
+    <div class="card"><h3>Product Line Impact</h3><canvas id="byProductLine"></canvas></div>
+    <div class="card wide"><h3>Monthly Trend</h3><canvas id="monthlyTrend"></canvas></div>
+  </section>
+
+  <!-- Your application logic -->
+  <script src="Assets/app.js"></script>
+</body>
+</html>

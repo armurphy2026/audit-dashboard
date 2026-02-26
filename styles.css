@@ -1,0 +1,28 @@
+:root{
+  --bg:#fbfbfc; --card:#ffffff; --ink:#1f2937;
+  --muted:#6b7280; --border:#e5e7eb;
+  --leakage:#d97706; 
+  --recovery:#059669;
+}
+*{box-sizing:border-box}
+body{font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;margin:0;background:var(--bg);color:var(--ink)}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--border)}
+h1{margin:0;font-size:20px}
+.upload input{padding:6px 8px}
+.kpi-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;padding:16px 20px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px}
+.kpi .label{font-size:12px;color:var(--muted)}
+.kpi .value{font-size:20px;font-weight:700;margin-top:6px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;padding:4px 20px 16px}
+.filters select,.filters input,.filters button{padding:8px;border:1px solid var(--border);border-radius:6px;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding:0 20px 20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px}
+.card.wide{grid-column:1 / -1}
+.card h3{margin:0 0 8px 0;font-size:16px}
+.row{display:flex;justify-content:space-between;align-items:center}
+.toggles label{margin-left:12px;color:var(--muted)}
+canvas{max-height:360px}
+@media (max-width: 1100px){
+  .kpi-grid{grid-template-columns:repeat(3,1fr)}
+  .grid{grid-template-columns:1fr}
+}
